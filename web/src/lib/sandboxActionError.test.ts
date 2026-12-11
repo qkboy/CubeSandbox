@@ -12,6 +12,16 @@ test('metadata failures are distinct from resume capacity and state conflicts', 
   assert.equal(
     formatSandboxActionError(
       new ApiError(
+        202,
+        `the resume of sandbox sb-test did not finish within the request budget`,
+      ),
+      t,
+    ),
+    'errors.resumeStillRunning',
+  );
+  assert.equal(
+    formatSandboxActionError(
+      new ApiError(
         500,
         'resource admission unavailable: sandbox metadata could not be read or validated',
       ),
